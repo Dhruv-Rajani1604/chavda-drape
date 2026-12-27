@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Chavda Drape & Co. | Made-to-Measure Curtains</title>
+    <meta
+      name="claude:search"
+      content="Website for a made-to-measure curtain business. Customers pick fabric, colour, size and heading style, see a live preview, then place an order. Includes collections, about and contact sections."
+    />
+    <style>
+      :root {
+        --cream: #faf6ef;
+        --ink: #2b2620;
+        --muted: #7a6f62;
+        --accent: #b5744a;
+        --accent-dark: #8f5a37;
+        --card: #ffffff;
+        --line: #e7dfd2;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+      }
+      body {
+        font-family: Georgia, "Times New Roman", serif;
+        color: var(--ink);
+        background: var(--cream);
+        line-height: 1.6;
+      }
+      img,
+      svg {
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 20;
+        background: rgba(250, 246, 239, 0.95);
+        backdrop-filter: blur(6px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        max-width: 1100px;
+        margin: auto;
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        font-size: 1.6rem;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+      }
+      .logo-mark {
+        font-size: 3rem;
+        line-height: 1;
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .nav ul {
+        list-style: none;
+        display: flex;
+        gap: 22px;
+        flex-wrap: wrap;
+      }
+      .nav a {
+        text-decoration: none;
+        font-size: 0.95rem;
+      }
+      .nav a:hover {
+        color: var(--accent);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-block;
+        background: var(--accent);
+        color: #fff;
+        padding: 12px 26px;
+        border: none;
+        border-radius: 4px;
+        text-decoration: none;
+        font: inherit;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .btn:hover {
+        background: var(--accent-dark);
+      }
+
+      /* Hero */
+      .hero {
+        background: linear-gradient(120deg, #efe3d1 0%, #e0c9a9 100%);
+        padding: 90px 20px;
+        text-align: center;
+      }
+      .hero h1 {
+        font-size: clamp(2rem, 5vw, 3.4rem);
+        font-weight: normal;
+        margin-bottom: 16px;
+      }
+      .hero p {
+        max-width: 620px;
+        margin: 0 auto 28px;
+        color: #4d4238;
+        font-size: 1.1rem;
+      }
+
+      section {
+        padding: 70px 20px;
+      }
+      .container {
+        max-width: 1100px;
+        margin: auto;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+        font-weight: normal;
+        margin-bottom: 10px;
+      }
+      .subtitle {
+        color: var(--muted);
+        margin-bottom: 36px;
+      }
+
+      /* Steps */
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+      }
+      .step {
+        background: var(--card);
+        padding: 28px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .step .num {
+        display: inline-block;
+        width: 36px;
+        height: 36px;
+        line-height: 36px;
+        text-align: center;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        margin-bottom: 14px;
+      }
+      .step h3 {
+        font-weight: normal;
+        font-size: 1.25rem;
+        margin-bottom: 8px;
+      }
+      .step p {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      /* Customizer */
+      #customize {
+        background: #f1e9dc;
+      }
+      .configurator {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        background: var(--card);
+        border-radius: 10px;
+        padding: 30px;
+        border: 1px solid var(--line);
+      }
+      .controls fieldset {
+        border: none;
+        margin-bottom: 22px;
+      }
+      .controls legend {
+        font-weight: bold;
+        margin-bottom: 8px;
+        font-size: 0.95rem;
+      }
+      .options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .options label {
+        border: 1px solid var(--line);
+        padding: 8px 14px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.92rem;
+      }
+      .options input {
+        display: none;
+      }
+      .options input:checked + span {
+        color: var(--accent-dark);
+        font-weight: bold;
+      }
+      .options label:has(input:checked) {
+        border-color: var(--accent);
+        background: #fbf3ea;
+      }
+      .swatches {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .swatch {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        box-shadow: 0 0 0 1px var(--line);
+        cursor: pointer;
+      }
+      .swatch.active {
+        box-shadow: 0 0 0 2px var(--accent);
+      }
+      .dims {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .dims label {
+        font-size: 0.9rem;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .dims input[type="number"],
+      .form input,
+      .form select,
+      .form textarea {
+        font: inherit;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        width: 100%;
+        background: #fff;
+      }
+      .checkline {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.95rem;
+      }
+
+      .preview {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .preview svg {
+        width: 100%;
+        max-width: 320px;
+        height: auto;
+        background: #fbf9f5;
+        border-radius: 6px;
+      }
+      .summary {
+        margin-top: 18px;
+        width: 100%;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+      .summary p {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+        gap: 12px;
+      }
+      .note {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin-top: 10px;
+      }
+
+      /* Collections */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .card-img {
+        display: block;
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+      .card .body {
+        padding: 20px;
+      }
+      .card h3 {
+        font-weight: normal;
+        font-size: 1.2rem;
+        margin-bottom: 6px;
+      }
+      .card p {
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
+
+      /* About */
+      #about {
+        background: #f1e9dc;
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .about-grid p {
+        margin-bottom: 14px;
+        color: #4d4238;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .stat {
+        background: var(--card);
+        padding: 22px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        text-align: center;
+      }
+      .stat strong {
+        display: block;
+        font-size: 2rem;
+        color: var(--accent-dark);
+        font-weight: normal;
+      }
+      .stat span {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      /* Order form */
+      .form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .form label {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.9rem;
+      }
+      .form .full {
+        grid-column: 1 / -1;
+      }
+      .form textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+      .form .btn {
+        justify-self: start;
+      }
+      .message {
+        display: none;
+        grid-column: 1 / -1;
+        padding: 14px;
+        border-radius: 4px;
+        background: #e8f3e8;
+        color: #2d5e2d;
+      }
+      .message.show {
+        display: block;
+      }
+
+      footer {
+        background: var(--ink);
+        color: #d9d0c2;
+        padding: 40px 20px;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+      footer a {
+        color: #f0c9a6;
+      }
+
+      /* Responsive */
+      @media (max-width: 800px) {
+        .configurator,
+        .about-grid {
+          grid-template-columns: 1fr;
+        }
+        .form {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          padding: 60px 20px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <a href="#home" class="logo">
+          <span class="logo-mark" aria-hidden="true">&copy;</span>
+          <span class="logo-text">Chavda Drape<span>&amp;</span>Co.</span>
+        </a>
+        <ul>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#customize">Customise</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <h1>Curtains cut and stitched for your window</h1>
+        <p>
+          Choose your fabric, colour and size. We craft every curtain by hand to
+          your exact measurements and deliver it to your door in about two
+          weeks.
+        </p>
+        <a href="#customize" class="btn">Design your curtains</a>
+      </section>
+
+      <section id="how">
+        <div class="container">
+          <h2>How it works</h2>
+          <p class="subtitle">Four simple steps from idea to installation.</p>
+          <div class="steps">
+            <div class="step">
+              <span class="num">1</span>
+              <h3>Pick a fabric</h3>
+              <p>
+                Linen, velvet, sheer voile or blackout, each with a range of
+                colours.
+              </p>
+            </div>
+            <div class="step">
+              <span class="num">2</span>
+              <h3>Enter your size</h3>
+              <p>
+                Tell us the width and drop of your window. The live preview
+                updates as you type.
+              </p>
+            </div>
+            <div class="step">
+              <span class="num">3</span>
+              <h3>Choose a heading</h3>
+              <p>
+                Rod pocket, pinch pleat, eyelet, grommet or a cord-lift blind,
+                depending on your style.
+              </p>
+            </div>
+            <div class="step">
+              <span class="num">4</span>
+              <h3>We craft and deliver</h3>
+              <p>
+                Our tailors stitch your order and ship it to you fully finished.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="customize">
+        <div class="container">
+          <h2>Design your curtains</h2>
+          <p class="subtitle">
+            See your choices come together as you make them.
+          </p>
+
+          <div class="configurator">
+            <div class="controls">
+              <fieldset>
+                <legend>Fabric</legend>
+                <div class="options" id="fabricOpts">
+                  <label
+                    ><input
+                      type="radio"
+                      name="fabric"
+                      value="linen"
+                      checked
+                    /><span>Linen</span></label
+                  >
+                  <label
+                    ><input type="radio" name="fabric" value="velvet" /><span
+                      >Velvet</span
+                    ></label
+                  >
+                  <label
+                    ><input type="radio" name="fabric" value="voile" /><span
+                      >Sheer voile</span
+                    ></label
+                  >
+                  <label
+                    ><input type="radio" name="fabric" value="blackout" /><span
+                      >Blackout</span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Colour</legend>
+                <div class="swatches" id="swatches"></div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Size (cm)</legend>
+                <div class="dims">
+                  <label
+                    >Width per panel
+                    <input
+                      type="number"
+                      id="width"
+                      min="60"
+                      max="400"
+                      value="140"
+                  /></label>
+                  <label
+                    >Drop (length)
+                    <input
+                      type="number"
+                      id="height"
+                      min="80"
+                      max="350"
+                      value="220"
+                  /></label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Heading style</legend>
+                <div class="options" id="headingOpts">
+                  <label
+                    ><input
+                      type="radio"
+                      name="heading"
+                      value="rod"
+                      checked
+                    /><span>Rod pocket</span></label
+                  >
+                  <label
+                    ><input type="radio" name="heading" value="pinch" /><span
+                      >Pinch pleat</span
+                    ></label
+                  >
+                  <label
+                    ><input type="radio" name="heading" value="eyelet" /><span
+                      >Eyelet</span
+                    ></label
+                  >
+                  <label
+                    ><input type="radio" name="heading" value="grommet" /><span
+                      >Grommet</span
+                    ></label
+                  >
+                  <label
+                    ><input type="radio" name="heading" value="traverse" /><span
+                      >Cord-lift (opens upward)</span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Extras</legend>
+                <label class="checkline"
+                  ><input type="checkbox" id="lining" /> Add a lining</label
+                >
+              </fieldset>
+            </div>
+
+            <div class="preview">
+              <svg
+                id="preview"
+                viewBox="0 0 300 360"
+                role="img"
+                aria-label="Curtain preview"
+              ></svg>
+              <div class="summary">
+                <p><span>Fabric</span><span id="sumFabric"></span></p>
+                <p><span>Size</span><span id="sumSize"></span></p>
+                <p><span>Heading</span><span id="sumHeading"></span></p>
+                <p><span>Lining</span><span id="sumLining"></span></p>
+                <p class="note">
+                  Your final quote is confirmed after we review your
+                  measurements.
+                </p>
+              </div>
+              <a href="#contact" class="btn" style="margin-top: 18px"
+                >Order these curtains</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="collections">
+        <div class="container">
+          <h2>Our collections</h2>
+          <p class="subtitle">
+            Popular starting points. Every piece can be customised.
+          </p>
+          <div class="grid">
+            <div class="card">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXwNweHNq2m9dsnThVVIG3Jt53l0kK0dOVFYdKApy3Uw&s=10"
+                alt="Sheer linen curtains softly filtering sunlight in a bedroom"
+                class="card-img"
+                loading="lazy"
+              />
+              <div class="body">
+                <h3>Natural Linen</h3>
+                <p>Breathable, relaxed drape for living rooms and bedrooms.</p>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTE99p_asdWHDor6TNX-oAtQKR89FSf1mrnVG3s1yCdLQ&s=10"
+                alt="Taupe velvet curtains framing French doors in a living room"
+                class="card-img"
+                loading="lazy"
+              />
+              <div class="body">
+                <h3>Luxe Velvet</h3>
+                <p>Rich texture with excellent insulation for cosy evenings.</p>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIDo_sHC0PEzzIydRCTslaC6-QeOY9SuR2s9tajPRQBA&s=10"
+                alt="Cream sheer voile curtains in a bay window with a window seat"
+                class="card-img"
+                loading="lazy"
+              />
+              <div class="body">
+                <h3>Airy Sheer Voile</h3>
+                <p>Soft daylight filtering for a light, open feel.</p>
+              </div>
+            </div>
+            <div class="card">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTv3K16Je2PK6qT-iROAe1e-8W4Bh2A5ATKRlqsqIpAww&s"
+                alt="Grey blackout curtains on a window in a warm-toned room"
+                class="card-img"
+                loading="lazy"
+              />
+              <div class="body">
+                <h3>Blackout Essentials</h3>
+                <p>Block light and reduce noise for restful sleep.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container about-grid">
+          <div>
+            <h2>Made by hand, measured with care</h2>
+            <p>
+              Chavda Drape &amp; Co. began with a simple belief: a window deserves
+              curtains that fit perfectly. Every order is cut and stitched by
+              our small team of tailors.
+            </p>
+            <p>
+              We work with responsibly sourced fabrics and keep waste low by
+              cutting to your exact measurements. Our fitting guide and video
+              call support make measuring easy, even for first-time buyers.
+            </p>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <strong>12+</strong><span>Years of tailoring</span>
+            </div>
+            <div class="stat">
+              <strong>4,000+</strong><span>Windows dressed</span>
+            </div>
+            <div class="stat">
+              <strong>14 days</strong><span>Average turnaround</span>
+            </div>
+            <div class="stat">
+              <strong>30 days</strong><span>Easy return policy</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <h2>Place your order or ask a question</h2>
+          <p class="subtitle">We reply within one working day.</p>
+          <form class="form" id="orderForm">
+            <label>Full name <input type="text" name="name" required /></label>
+            <label>Email <input type="email" name="email" required /></label>
+            <label>Phone <input type="tel" name="phone" /></label>
+            <label
+              >Preferred contact
+              <select name="contact">
+                <option>Email</option>
+                <option>Phone</option>
+                <option>WhatsApp</option>
+              </select>
+            </label>
+            <label class="full"
+              >Delivery address <input type="text" name="address"
+            /></label>
+            <label class="full"
+              >Your configuration and notes
+              <textarea
+                name="notes"
+                placeholder="Fabric, colour, size, heading style and any special requests."
+              ></textarea>
+            </label>
+            <button class="btn" type="submit">Send enquiry</button>
+            <div class="message" id="thanks" role="status">
+              Thank you! Your enquiry has been received. We will be in touch
+              shortly.
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>Chavda Drape &amp; Co.</strong></p>
+      <p>jaydeepchavda1210@gmail.com &nbsp;|&nbsp; +91 98257 20020</p>
+      <p style="margin-top: 12px">
+        &copy; 2026 Chavda Drape &amp; Co. All rights reserved.
+      </p>
+    </footer>
+
+    <script>
+      (function () {
+        const fabrics = {
+          linen: {
+            name: "Linen",
+            colours: ["#e6dccb", "#c9b38f", "#9c8466", "#f4efe6"],
+          },
+          velvet: {
+            name: "Velvet",
+            colours: ["#6b3d3d", "#2f4a3f", "#1f2a44", "#5a4a2f"],
+          },
+          voile: {
+            name: "Sheer voile",
+            colours: ["#ffffff", "#f3e9dc", "#e8e2f0", "#dfeee9"],
+          },
+          blackout: {
+            name: "Blackout",
+            colours: ["#3b4a5a", "#2b2b2b", "#6c6358", "#dcd3c4"],
+          },
+        };
+        const headings = {
+          rod: { name: "Rod pocket", folds: 5 },
+          pinch: { name: "Pinch pleat", folds: 8 },
+          eyelet: { name: "Eyelet", folds: 6 },
+          grommet: { name: "Grommet", folds: 6 },
+          traverse: { name: "Cord-lift (opens upward)", folds: 7 },
+        };
+
+        const el = (id) => document.getElementById(id);
+        const swatchBox = el("swatches");
+        let colour = null;
+
+        function buildSwatches(fabricKey) {
+          swatchBox.innerHTML = "";
+          const list = fabrics[fabricKey].colours;
+          colour = list[0];
+          list.forEach((c, i) => {
+            const s = document.createElement("div");
+            s.className = "swatch" + (i === 0 ? " active" : "");
+            s.style.background = c;
+            s.title = c;
+            s.setAttribute("role", "button");
+            s.setAttribute("aria-label", "Colour " + (i + 1));
+            s.addEventListener("click", () => {
+              colour = c;
+              swatchBox
+                .querySelectorAll(".swatch")
+                .forEach((x) => x.classList.remove("active"));
+              s.classList.add("active");
+              render();
+            });
+            swatchBox.appendChild(s);
+          });
+        }
+
+        function clamp(v, min, max) {
+          return Math.min(max, Math.max(min, v));
+        }
+
+        function drawPreview(width, height, headingKey) {
+          const svg = el("preview");
+          const h = headings[headingKey];
+          const dropY = clamp(60 + (height - 80) * (280 / 270), 120, 340);
+
+          if (headingKey === "traverse") {
+            let lift =
+              '<rect x="10" y="14" width="280" height="6" rx="3" fill="#8a7a66"/>';
+            lift +=
+              '<rect x="30" y="22" width="240" height="' +
+              (dropY - 22) +
+              '" fill="' +
+              colour +
+              '" stroke="#0002"/>';
+            const rows = 7;
+            for (let i = 1; i < rows; i++) {
+              const fy = 22 + ((dropY - 22) / rows) * i;
+              lift +=
+                '<line x1="30" y1="' +
+                fy +
+                '" x2="270" y2="' +
+                fy +
+                '" stroke="#0000001f" stroke-width="2"/>';
+            }
+            lift +=
+              '<line x1="40" y1="22" x2="40" y2="' +
+              (dropY - 6) +
+              '" stroke="#8a7a66" stroke-width="1.5"/>';
+            lift +=
+              '<line x1="260" y1="22" x2="260" y2="' +
+              (dropY - 6) +
+              '" stroke="#8a7a66" stroke-width="1.5"/>';
+            lift +=
+              '<circle cx="40" cy="' + (dropY - 2) + '" r="4" fill="#8a7a66"/>';
+            lift +=
+              '<circle cx="260" cy="' +
+              (dropY - 2) +
+              '" r="4" fill="#8a7a66"/>';
+            lift +=
+              '<text x="150" y="' +
+              (dropY + 22) +
+              '" font-size="12" text-anchor="middle" fill="#7a6f62">' +
+              Math.round(height) +
+              " cm drop, pulls up</text>";
+            svg.innerHTML = lift;
+            return;
+          }
+
+          const panelW = 110;
+          const x1 = 30,
+            x2 = 300 - 30 - panelW;
+          let out = "";
+          out +=
+            '<rect x="10" y="14" width="280" height="6" rx="3" fill="#8a7a66"/>';
+          out +=
+            '<circle cx="12" cy="17" r="6" fill="#8a7a66"/><circle cx="288" cy="17" r="6" fill="#8a7a66"/>';
+          [x1, x2].forEach((x) => {
+            out +=
+              '<rect x="' +
+              x +
+              '" y="22" width="' +
+              panelW +
+              '" height="' +
+              (dropY - 22) +
+              '" fill="' +
+              colour +
+              '" stroke="#0002"/>';
+            for (let i = 1; i < h.folds; i++) {
+              const fx = x + (panelW / h.folds) * i;
+              out +=
+                '<line x1="' +
+                fx +
+                '" y1="24" x2="' +
+                fx +
+                '" y2="' +
+                dropY +
+                '" stroke="#0000001f" stroke-width="2"/>';
+            }
+            if (headingKey === "eyelet" || headingKey === "grommet") {
+              for (let i = 0; i < 4; i++) {
+                out +=
+                  '<circle cx="' +
+                  (x + 12 + i * 28) +
+                  '" cy="28" r="4" fill="none" stroke="#8a7a66" stroke-width="2"/>';
+              }
+            }
+          });
+          out +=
+            '<line x1="20" y1="' +
+            (dropY + 6) +
+            '" x2="280" y2="' +
+            (dropY + 6) +
+            '" stroke="#b5744a" stroke-width="1" stroke-dasharray="4 3"/>';
+          out +=
+            '<text x="150" y="' +
+            (dropY + 22) +
+            '" font-size="12" text-anchor="middle" fill="#7a6f62">' +
+            Math.round(height) +
+            " cm drop</text>";
+          svg.innerHTML = out;
+        }
+
+        function render() {
+          const fKey = document.querySelector(
+            'input[name="fabric"]:checked',
+          ).value;
+          const hKey = document.querySelector(
+            'input[name="heading"]:checked',
+          ).value;
+          const width = clamp(parseFloat(el("width").value) || 0, 60, 400);
+          const height = clamp(parseFloat(el("height").value) || 0, 80, 350);
+          const lining = el("lining").checked;
+          const f = fabrics[fKey];
+          const h = headings[hKey];
+
+          el("sumFabric").textContent = f.name;
+          el("sumSize").textContent = width + " x " + height + " cm";
+          el("sumHeading").textContent = h.name;
+          el("sumLining").textContent = lining ? "Yes" : "No";
+
+          drawPreview(width, height, hKey);
+        }
+
+        el("fabricOpts").addEventListener("change", (e) => {
+          buildSwatches(e.target.value);
+          render();
+        });
+        el("headingOpts").addEventListener("change", render);
+        ["width", "height"].forEach((id) =>
+          el(id).addEventListener("input", render),
+        );
+        el("lining").addEventListener("change", render);
+
+        el("orderForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          el("thanks").classList.add("show");
+          e.target.reset();
+        });
+
+        buildSwatches("linen");
+        render();
+      })();
+    </script>
+  </body>
+</html>
